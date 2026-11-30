@@ -1,29 +1,12 @@
 ---
-name: Bug report
-about: Something does not work as documented
+name: خلل / Bug
+about: شيء لا يعمل كما يجب
 labels: bug
 ---
+**ماذا حدث؟ وماذا توقعت؟**
 
-**What happened**
+**خطوات التكرار**
 
-<!-- What you did, and what you saw instead. -->
+**المتصفح والنظام**
 
-**What you expected**
-
-**How to reproduce**
-
-1.
-2.
-3.
-
-**Environment**
-
-- Notes version (Settings → Version):
-- Browser and version:
-- Device / OS:
-- Deployment: Docker / nginx + PHP-FPM / local `npm run dev`
-- Sync: off / on
-
-**Anything else**
-
-<!-- Errors from the browser console help a lot. -->
+> لا ترفق بياناتك الشخصية أو ملف نسختك الاحتياطية.

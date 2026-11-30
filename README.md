@@ -1,59 +1,37 @@
 # Notes
 
-Notes is a simple, local-first personal application for notes, follow-ups, routines and habits, pages, kanban organization, reports, and device settings.
+**جلسات ومهام وملاحظات وعادات على جهازك. بلا حساب، بلا خادم، بلا تتبع.**
 
-It keeps your records on this device by default. Nothing is sent anywhere unless you choose to create and use a sync key.
+Local-first sessions, tasks, notes and habits. A static PWA: vanilla JS, IndexedDB, Sass, Bootstrap CSS. Arabic (RTL) and English. No account, no server, no tracking.
 
-## Features
+## ماذا يفعل — Features
+- جلسات حرة أو مجدولة أو من قوالب · Free, scheduled and template sessions
+- مهام ومهام فرعية وبداية «دقيقتين» · Tasks, subtasks, two-minute start
+- ملاحظات (فكرة، مرجع، لاحقاً) · Notes you can come back to
+- عادات وسلسلة التزام، وتقارير · Habits, streaks and reports
+- يعمل دون إنترنت، قابل للتثبيت، نسخ JSON وCSV · Offline, installable, JSON and CSV export
 
-- Later / follow-up items with dates
-- Routines and habits, including counters and timed routines backed by an internal timer
-- Pages and page items, including pointers to Later items
-- Kanban board over Later/Page references
-- Attachments (description + local bytes, bytes stay local)
-- Derived log and routine/habit activity reports
-- Backup, restore, and optional encrypted sync
-- PWA installable offline app
-- Device integration such as wake lock and notifications for timed routines
+## التشغيل — Quick start
 
-## Run locally
+| الطريقة | الأمر |
+|---|---|
+| Windows | `start.bat` |
+| Linux / macOS | `./start.sh` |
+| Docker | `docker compose up -d --build` |
+| خادم ثابت — Static host | `npm ci && npm run build` ← ارفع `dist/` |
 
-```sh
-npm ci
-npm run build
-npm run dev
-```
+ثم / then: http://127.0.0.1:8036
 
-Then open http://127.0.0.1:8080.
+## بياناتك — Your data
+في IndexedDB داخل **هذا المتصفح وهذا العنوان** فقط، **وغير مشفرة**. خذ نسخة احتياطية.
+Stored only in this browser, unencrypted. Back it up.
 
-Requirements:
-
-- Node.js >= 20
-- PHP >= 8.0 with pdo_sqlite and mbstring
-
-## Build
-
-```sh
-npm ci
-npm run build
-```
-
-## Data and privacy
-
-Records are stored in this browser's IndexedDB. No analytics or tracking is included.
-
-- `noteMedia` (attachment bytes) is local-only and never syncs or appears in backups.
-- Sync is optional, off by default, and end-to-end encrypted.
-- Timed routines use the app's internal timer support; there is no public Sessions feature screen by default.
-
-## Development
-
-```sh
-npm run test:client
-npm run test:api
-npm run check:i18n
-```
+## التوثيق — Docs
+- [دليل المستخدم — User guide](docs/USER_GUIDE.md) (ومدمج في التطبيق / also in the app)
+- [دليل المطورين — Developer guide](docs/DEVELOPMENT.md) · [Architecture](docs/ARCHITECTURE.md)
+- [التشغيل والنشر — Deploy](docs/DEPLOY.md)
+- [المساهمة — Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md)
+- [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
 
 ## License
-
-Notes is licensed under AGPL-3.0-or-later. See [LICENSE](LICENSE).
+[AGPL-3.0-or-later](LICENSE) © TAM — Sabri

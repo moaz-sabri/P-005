@@ -1,34 +1,25 @@
+# docker compose up -d --build        → built app served by nginx
+# docker compose --profile dev up dev → build from your sources with Node
+# Set HOST=0.0.0.0 to expose beyond this machine (put HTTPS in front).
 services:
   web:
-    build: { context: ., target: web }
-    restart: unless-stopped
-    container_name: P-005
+    build: .
     ports:
-      - "${PORT:-8035}:8080"
-    depends_on: [php]
-    read_only: true
-    tmpfs: [/tmp]
-    cap_drop: [ALL]
-    security_opt: ["no-new-privileges:true"]
-    healthcheck:
-      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8035/api/health"]
-      interval: 30s
-      timeout: 5s
-      retries: 3
-      start_period: 5s
-
-  php:
-    build: { context: ., target: php }
+      - "${HOST:-127.0.0.1}:${PORT:-8036}:80"
     restart: unless-stopped
+
+  dev:
+    profiles: [dev]
+    image: node:22-alpine
+    working_dir: /app
+    command: sh -c "npm ci && npm run dev"
     environment:
-      ENVIRONMENT: ${ENVIRONMENT:-production}
-      DATABASE_PATH: /app/api/var/sync.sqlite
+      HOST: 0.0.0.0
+    ports:
+      - "127.0.0.1:${PORT:-8036}:8036"
     volumes:
-      - sync-data:/app/api/var
-    read_only: true
-    tmpfs: [/tmp]
-    cap_drop: [ALL]
-    security_opt: ["no-new-privileges:true"]
+      - .:/app
+      - node_modules:/app/node_modules
 
 volumes:
-  sync-data:
+  node_modules:

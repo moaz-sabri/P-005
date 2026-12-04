@@ -1,9 +1,13 @@
-# AGENTS.md
+<!-- Managed by Foundation — do not edit in the project. -->
+# AGENTS
 
-Local-first static app: sessions, tasks, notes, habits.
+This project follows **Foundation Standard v2** (`MVP-Development-Foundation/STANDARD.md`).
 
-- Layers `ui → services → data`; `domain` is pure. Every write goes through `domain/schema.js`.
-- Never insert user text as HTML. No runtime dependencies, no external requests.
-- All text in `src/js/i18n/`, Arabic and English.
-- Verify: `npm test && npm run build`, then click through the app in a browser.
-- `git fetch` before changes. No commit, push or `--force` unless asked.
+Read, in this order, before any change:
+
+1. `AI/PROJECT.md` — what this project is (project-specific)
+2. `AI/RULES.md` — the rules (same in every project)
+3. `AI/WORKFLOW.md` — how to work (same in every project)
+4. `foundation.json` — type, id, build settings
+
+Commands: `npm run dev` · `npm run build` · `npm test` · `npm run check`.

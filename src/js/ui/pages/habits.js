@@ -1,4 +1,4 @@
-import { t } from "../../i18n/index.js";
+import { t } from "../../i18n.js";
 import { card, list, actions, action } from "../components.js";
 import { habitRow } from "../rows.js";
 import { habitForm } from "../forms.js";

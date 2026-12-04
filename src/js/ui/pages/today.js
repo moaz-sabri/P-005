@@ -1,4 +1,4 @@
-import { t } from "../../i18n/index.js";
+import { t } from "../../i18n.js";
 import { today as now } from "../../domain/dates.js";
 import { isActive } from "../../domain/sessions.js";
 import { dueOn } from "../../domain/habits.js";

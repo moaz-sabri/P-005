@@ -1,5 +1,5 @@
 // While a session runs: tick the clock, keep the screen on, announce the end once.
-import { t } from "../i18n/index.js";
+import { t } from "../i18n.js";
 import { elapsedMs, clock } from "../domain/sessions.js";
 import { toast } from "./components.js";
 

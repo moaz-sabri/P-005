@@ -1,7 +1,7 @@
 // Composition root: wires storage → service → pages.
-import { openIdb } from "./data/idb.js";
+import { openIdb } from "./repositories/idb.js";
 import { createService, ActiveSessionError } from "./services/app.js";
-import { setLang, getLang, dir, t } from "./i18n/index.js";
+import { setLang, getLang, dir, t } from "./i18n.js";
 import { h } from "./ui/dom.js";
 import { toast } from "./ui/components.js";
 import { watchSession } from "./ui/watch.js";
@@ -18,6 +18,8 @@ import { settings } from "./ui/pages/settings.js";
 import { help } from "./ui/pages/help.js";
 import { tip } from "./ui/tip.js";
 import { icon } from "./ui/icons.js";
+import { createTheme } from "./foundation/theme.js";
+import { registerPwa } from "./foundation/pwa.js";
 
 // Settings and the guide sit in the header, not in the tabs.
 const PAGES = { today, tasks, sessions, notes, habits, reports, settings, help };
@@ -26,7 +28,7 @@ const TABS = ["today", "tasks", "sessions", "notes", "habits", "reports"];
 const TIPS = { today: "start", tasks: "tasks", sessions: "sessions", notes: "notes", habits: "habits", reports: "reports", settings: "data" };
 // Targets of the manifest shortcuts.
 const QUICK = { "new-session": freeSessionForm, "new-task": taskForm, "new-note": noteForm };
-const dark = matchMedia("(prefers-color-scheme: dark)");
+const appTheme = createTheme();
 
 async function boot() {
     const store = await openIdb();
@@ -45,9 +47,10 @@ async function boot() {
         setLang(lang);
         document.documentElement.lang = getLang();
         document.documentElement.dir = dir();
-        document.documentElement.dataset.bsTheme = theme === "auto" ? (dark.matches ? "dark" : "light") : theme;
-        const sheet = dir() === "rtl" ? "app.rtl.css" : "app.css";
+        appTheme.set(theme);
+        // Keep the build version (?v=…) and switch only between app.css and app.rtl.css.
         const styles = document.getElementById("styles");
+        const sheet = styles.getAttribute("href").replace(/app(\.rtl)?\.css/, dir() === "rtl" ? "app.rtl.css" : "app.css");
         if (styles.getAttribute("href") !== sheet) styles.setAttribute("href", sheet);
     }
 
@@ -105,7 +108,6 @@ async function boot() {
     watchInstall(() => { if (!document.querySelector("dialog[open]")) ctx.render(); });
     quick();
     autoBackup.init().then(ctx.render).catch(e => console.warn(e));
-    dark.addEventListener("change", applyAppearance);
     // Other tabs may have changed the data while this one was hidden.
     document.addEventListener("visibilitychange", () => {
         if (!document.hidden && !document.querySelector("dialog[open]")) ctx.refresh();
@@ -114,11 +116,8 @@ async function boot() {
     // Ask the browser not to evict the database under storage pressure.
     navigator.storage?.persist?.();
     // Service workers need HTTPS or localhost; without one the app still runs, only not offline.
-    if ("serviceWorker" in navigator) {
-        const updating = Boolean(navigator.serviceWorker.controller);
-        navigator.serviceWorker.addEventListener("controllerchange", () => { if (updating) toast(t("updated")); });
-        navigator.serviceWorker.register("sw.js").catch(e => console.warn(e));
-    }
+    // A new build is applied at once; the page reloads with it.
+    registerPwa({ onUpdate: update => { toast(t("updated")); update(); } });
 }
 
 boot().catch(e => {

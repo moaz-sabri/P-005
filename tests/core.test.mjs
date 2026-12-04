@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { openMemory } from "../src/js/data/memory.js";
+import { openMemory } from "../src/js/repositories/memory.js";
 import { createService, ActiveSessionError } from "../src/js/services/app.js";
 import { exportJSON, importJSON } from "../src/js/services/backup.js";
 import { clean, ValidationError } from "../src/js/domain/schema.js";

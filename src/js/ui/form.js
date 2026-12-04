@@ -1,7 +1,7 @@
 // A modal form built from field descriptions, on the native <dialog>.
 // A "presets" field is a row of shortcut buttons that fill another field (its target).
 import { h } from "./dom.js";
-import { t } from "../i18n/index.js";
+import { t } from "../i18n.js";
 import { ValidationError } from "../domain/schema.js";
 import { ActiveSessionError } from "../services/app.js";
 import { toast } from "./components.js";

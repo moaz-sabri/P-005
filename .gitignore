@@ -1,13 +1,11 @@
+# Managed by Foundation — extra entries go in foundation.json "gitignore".
 node_modules/
 dist/
-app/
-*.log
 .env
-.env.*
+.env.local
+*.log
 .DS_Store
 Thumbs.db
-# Data left by Notes 1.x on disk: never commit.
-api/config.local.php
-api/var/
-*.sqlite
-dist.zip
+.idea/
+.vscode/
+Claude outputs/

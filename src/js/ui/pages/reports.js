@@ -1,5 +1,5 @@
 import { h } from "../dom.js";
-import { t } from "../../i18n/index.js";
+import { t } from "../../i18n.js";
 import { today } from "../../domain/dates.js";
 import { report } from "../../domain/reports.js";
 import { card, list, row, bar, stat, segmented, dateText, categoryIcon } from "../components.js";

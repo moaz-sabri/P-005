@@ -1,6 +1,6 @@
 // One form per type; the button that opens it decides the type.
 import { openForm } from "./form.js";
-import { t } from "../i18n/index.js";
+import { t } from "../i18n.js";
 import { today, addDays } from "../domain/dates.js";
 import { CATEGORIES, NOTE_KINDS, MAX_MINUTES } from "../domain/schema.js";
 

@@ -13,14 +13,13 @@ Local-first sessions, tasks, notes and habits. A static PWA: vanilla JS, Indexed
 
 ## التشغيل — Quick start
 
-| الطريقة | الأمر |
-|---|---|
-| Windows | `start.bat` |
-| Linux / macOS | `./start.sh` |
-| Docker | `docker compose up -d --build` |
-| خادم ثابت — Static host | `npm ci && npm run build` ← ارفع `dist/` |
+| الطريقة | الأمر | العنوان |
+|---|---|---|
+| تطوير — Dev | `npm install && npm run dev` | http://127.0.0.1:8005 |
+| Docker | `docker compose up -d` | http://127.0.0.1:8005 |
+| نشر — Deploy | `npm ci && npm run build` ← ارفع `dist/` | أي استضافة ثابتة |
 
-ثم / then: http://127.0.0.1:8036
+الأوامر الموحّدة: `npm run dev` · `npm run build` · `npm test` · `npm run check`.
 
 ## بياناتك — Your data
 في IndexedDB داخل **هذا المتصفح وهذا العنوان** فقط، **وغير مشفرة**. خذ نسخة احتياطية.
@@ -29,9 +28,9 @@ Stored only in this browser, unencrypted. Back it up.
 ## التوثيق — Docs
 - [دليل المستخدم — User guide](docs/USER_GUIDE.md) (ومدمج في التطبيق / also in the app)
 - [دليل المطورين — Developer guide](docs/DEVELOPMENT.md) · [Architecture](docs/ARCHITECTURE.md)
-- [التشغيل والنشر — Deploy](docs/DEPLOY.md)
+- [التشغيل والنشر — Deploy](docs/DEPLOYMENT.md)
 - [المساهمة — Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md)
-- [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
+- [Roadmap](docs/ROADMAP.md) · [Changelog](CHANGELOG.md)
 
 ## License
 [AGPL-3.0-or-later](LICENSE) © TAM — Sabri

@@ -1,4 +1,4 @@
-import { t } from "../../i18n/index.js";
+import { t } from "../../i18n.js";
 import { isActive } from "../../domain/sessions.js";
 import { card, list, row, button, actions, action, meta, categoryIcon } from "../components.js";
 import { sessionRow, activeCard } from "../rows.js";

@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+### Changed
+- Foundation Standard v2: `src/js/data/` → `src/js/repositories/`, icons → `public/icons/`, translations → `src/i18n/{ar,en}.json`.
+- Shared Foundation modules for i18n, theme and the service worker (`src/js/foundation/`); managed build, serve and check scripts.
+- Docker: `node-005` + `web-005` on port 8005. Removed `start.bat`, `start.sh`, `Dockerfile`.
+
 ## 2.0.0 — 2026-11-30
 
 إعادة بناء كاملة تدمج Notes (1.3) مع Tasker.

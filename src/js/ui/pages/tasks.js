@@ -1,4 +1,4 @@
-import { t } from "../../i18n/index.js";
+import { t } from "../../i18n.js";
 import { card, list, segmented, actions, action } from "../components.js";
 import { taskRow } from "../rows.js";
 import { taskForm } from "../forms.js";

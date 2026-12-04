@@ -1,5 +1,5 @@
 import { h } from "../dom.js";
-import { t } from "../../i18n/index.js";
+import { t } from "../../i18n.js";
 import { NOTE_KINDS } from "../../domain/schema.js";
 import { card, list, segmented, actions, action } from "../components.js";
 import { noteRow } from "../rows.js";

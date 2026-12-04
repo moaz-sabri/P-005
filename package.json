@@ -1,26 +1,34 @@
 {
-  "name": "notes",
+  "name": "p-005-notes",
   "version": "2.0.0",
-  "description": "Local-first sessions, tasks, notes and habits. No account, no server.",
   "private": true,
-  "license": "AGPL-3.0-or-later",
-  "author": { "name": "TAM — Sabri", "url": "https://moazsabri.org" },
-  "repository": { "type": "git", "url": "git+https://github.com/moaz-sabri/P-005.git" },
   "type": "module",
-  "engines": { "node": ">=20" },
+  "description": "Local-first sessions, tasks, notes and habits. No account, no server.",
+  "license": "AGPL-3.0-or-later",
+  "author": {
+    "name": "TAM — Sabri",
+    "url": "https://moazsabri.org"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/moaz-sabri/P-005.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
+    "dev": "node scripts/serve.mjs",
     "build": "node scripts/build.mjs",
-    "start": "node scripts/serve.mjs",
-    "dev": "npm run build && npm start",
+    "test": "eslint src tests scripts && node --test \"tests/**/*.test.mjs\"",
     "lint": "eslint src tests scripts",
-    "test": "eslint src tests scripts && node --test tests/*.test.mjs"
+    "check": "node scripts/check.mjs"
   },
   "devDependencies": {
     "bootstrap": "5.3",
-    "esbuild": "^0.28.2",
-    "eslint": "^9.39.5",
-    "globals": "^17.14.0",
-    "rtlcss": "^4.4.0",
-    "sass": "^1.108.2"
+    "esbuild": "^0.25.0",
+    "eslint": "^9.17.0",
+    "globals": "^15.14.0",
+    "rtlcss": "^4.3.0",
+    "sass": "^1.83.0"
   }
 }

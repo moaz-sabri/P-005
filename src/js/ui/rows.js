@@ -1,6 +1,6 @@
 // Rows shared by the Today page and each section.
 import { h } from "./dom.js";
-import { t } from "../i18n/index.js";
+import { t } from "../i18n.js";
 import { today } from "../domain/dates.js";
 import { elapsedMs, clock } from "../domain/sessions.js";
 import { countOn, streak } from "../domain/habits.js";

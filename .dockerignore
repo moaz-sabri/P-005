@@ -1,8 +1,0 @@
-node_modules
-dist
-app
-api
-.git
-.env*
-*.sqlite
-*.zip

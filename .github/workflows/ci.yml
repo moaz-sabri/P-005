@@ -12,5 +12,5 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-      - run: docker compose build web
-      - run: docker compose up -d web && sleep 3 && curl -fsS http://127.0.0.1:8036/manifest.webmanifest && docker compose down
+      - run: docker compose build web-005
+      - run: docker compose up -d web-005 && sleep 3 && curl -fsS http://127.0.0.1:8036/manifest.webmanifest && docker compose down

@@ -1,16 +1,18 @@
 # docker compose up -d --build        → built app served by nginx
-# docker compose --profile dev up dev → build from your sources with Node
+# docker compose --profile dev up dev-005 → build from your sources with Node
 # Set HOST=0.0.0.0 to expose beyond this machine (put HTTPS in front).
 services:
-  web:
+  web-005:
     build: .
+    container_name: web-005
     ports:
       - "${HOST:-127.0.0.1}:${PORT:-8036}:80"
     restart: unless-stopped
 
-  dev:
+  dev-005:
     profiles: [dev]
     image: node:22-alpine
+    container_name: dev-005
     working_dir: /app
     command: sh -c "npm ci && npm run dev"
     environment:

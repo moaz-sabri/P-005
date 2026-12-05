@@ -1,15 +1,37 @@
 {
-  "standard": "2.0.0",
+  "standard": "2.1.0",
   "id": "005",
   "name": "notes",
   "title": "Notes",
   "type": "frontend",
-  "languages": ["ar", "en"],
+  "tagline": "جلسات ومهام وملاحظات وعادات على جهازك. بلا حساب، بلا خادم، بلا تتبع.",
+  "description": "تطبيق محلي (PWA) لتنظيم الوقت: جلسات تركيز، مهام، ملاحظات، وعادات يومية. كل البيانات في المتصفح (IndexedDB).",
+  "features": [
+    "جلسات حرة أو مجدولة أو من قوالب",
+    "مهام ومهام فرعية وبداية «دقيقتين»",
+    "ملاحظات (فكرة، مرجع، لاحقاً)",
+    "عادات وسلسلة التزام، وتقارير",
+    "نسخ احتياطي JSON وتصدير CSV، ونسخ تلقائي لملف"
+  ],
+  "addons": [],
+  "languages": [
+    "ar",
+    "en"
+  ],
+  "docs": {
+    "userGuide": true
+  },
   "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
   "build": {
     "root": "dist",
-    "js": { "src/js/main.js": "app.js" },
-    "css": { "src/sass/app.scss": "app.css" },
-    "html": ["src/index.html"]
+    "js": {
+      "src/js/main.js": "app.js"
+    },
+    "css": {
+      "src/sass/app.scss": "app.css"
+    },
+    "html": [
+      "src/index.html"
+    ]
   }
 }

@@ -6,7 +6,7 @@ const done = req => new Promise((resolve, reject) => {
     req.onerror = () => reject(req.error);
 });
 
-export async function openIdb(name = "notes-app") {
+export async function openIdb(name = "p005") {
     const req = indexedDB.open(name, 1);
     // Schema changes: bump the version and add a step; never edit a shipped step.
     req.onupgradeneeded = () => [...STORES, "settings"].forEach(s => req.result.createObjectStore(s, { keyPath: "id" }));

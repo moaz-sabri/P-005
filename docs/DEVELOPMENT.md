@@ -1,6 +1,32 @@
-# دليل المطورين — Developer guide
+# التطوير — Notes
 
-## Setup
+## الأوامر
+```bash
+npm install
+npm run dev        # بناء + مراقبة + http://127.0.0.1:8005
+npm run check      # معيار Foundation + الترجمات
+npm test           # eslint + node --test
+npm run build      # → dist/
+```
+Docker: `docker compose up -d` → http://127.0.0.1:8005
+
+## أين أضيف
+
+| الشيء | المكان |
+|---|---|
+| حقل في سجل | `domain/schema.js` (+ قيمة افتراضية في `ui/forms.js` و`services/demo.js`) |
+| نوع سجل جديد | مخطط + رفع إصدار `repositories/idb.js` + خدمة + صفحة |
+| صفحة | `ui/pages/<name>.js` + تسجيلها في `PAGES`/`TABS`/`TIPS` بـ `main.js` + أيقونة في `ui/icons.js` |
+| موضوع في الدليل | `ui/help-topics.js` + مفاتيح `help.<id>.*` |
+| نص واجهة | `src/i18n/*.json` (كل اللغات) ثم `t("key")` |
+| أنماط | `src/sass/app.scss` بعد `@import "foundation/index"` — بالمتغيرات فقط |
+| مكوّن واجهة عام | `src/js/foundation/ui/` في Foundation (ليس هنا) |
+
+## تفاصيل
+
+### دليل المطورين — Developer guide
+
+### Setup
 Node.js 20+.
 ```bash
 npm ci
@@ -10,10 +36,10 @@ npm run build  # dist/
 ```
 There is no watch mode: rebuild and reload after a change. With the service worker installed you may need to reload twice (or tick "Update on reload" in DevTools).
 
-## Layout
+### Layout
 See [ARCHITECTURE.md](ARCHITECTURE.md).
 
-## Common changes
+### Common changes
 **Add a field to a record**
 1. Add it to its schema in `src/js/domain/schema.js`.
 2. Give it a default where records are created (`ui/forms.js`, `services/demo.js`).
@@ -25,12 +51,27 @@ See [ARCHITECTURE.md](ARCHITECTURE.md).
 
 **Text**: only in `src/i18n/ar.json` and `src/i18n/en.json` (same keys; `npm run check` refuses a gap). Guide texts: `help.<topic>.*` and `faq.<n>.*`, structure in `src/js/ui/help-topics.js`.
 
-## Rules
+### Rules
 - `ui → services → data`; `domain` has no I/O.
 - Never insert user text as HTML (use `h()`).
 - No runtime dependencies, no external requests.
 - Derived values are computed, never stored.
 - Linked changes go in one `commit()`.
 
-## Before a pull request
+### Before a pull request
 `npm test && npm run build`, then in the browser: every button and form touched, Arabic and English, light and dark, 360px wide, no console errors.
+
+### AGENTS.md
+
+# AGENTS
+
+This project follows **Foundation Standard v2** (`MVP-Development-Foundation/STANDARD.md`).
+
+Read, in this order, before any change:
+
+1. `AI/PROJECT.md` — what this project is (project-specific)
+2. `AI/RULES.md` — the rules (same in every project)
+3. `AI/WORKFLOW.md` — how to work (same in every project)
+4. `foundation.json` — type, id, build settings
+
+Commands: `npm run dev` · `npm run build` · `npm test` · `npm run check`.

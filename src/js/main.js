@@ -2,7 +2,7 @@
 import { openIdb } from "./repositories/idb.js";
 import { createService, ActiveSessionError } from "./services/app.js";
 import { setLang, getLang, dir, t } from "./i18n.js";
-import { h } from "./ui/dom.js";
+import { h } from "./foundation/ui/dom.js";
 import { toast } from "./ui/components.js";
 import { watchSession } from "./ui/watch.js";
 import { watchInstall } from "./ui/install.js";

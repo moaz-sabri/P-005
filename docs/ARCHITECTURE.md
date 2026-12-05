@@ -1,4 +1,27 @@
-# Architecture
+# البنية — Notes
+
+## الطبقات
+
+`ui → services → repositories`، و`domain` نقي بلا I/O (Foundation Standard).
+
+| الطبقة | الملفات | الدور |
+|---|---|---|
+| domain | `src/js/domain/{schema,sessions,habits,reports,dates}.js` | المخطط والتحقق (`clean()`) والحسابات النقية |
+| services | `src/js/services/{app,backup,autobackup,export,demo}.js` | حالات الاستخدام: جلسة نشطة واحدة، النسخ والتصدير |
+| repositories | `src/js/repositories/{idb,memory}.js` | IndexedDB: `all(store)` و`commit(ops)` ذرّي (memory للاختبارات) |
+| ui | `src/js/ui/*.js`، `ui/pages/*.js` | الصفحات والنماذج والصفوف؛ الدليل `ui/help-topics.js` |
+
+## البيانات
+
+IndexedDB باسم `p005`: مخازن السجلات من `STORES` في `domain/schema.js` + `settings` (اللغة والمظهر). الوقت المنقضي والسلاسل والمجاميع محسوبة ولا تُخزَّن. النسخ الاحتياطي JSON بإصدار، والتصدير CSV.
+
+## الإضافات
+
+لا إضافات: المشروع يستعمل Foundation فقط.
+
+## تفاصيل
+
+### Architecture
 
 Static app: Vanilla JS (ES modules), IndexedDB, Sass + Bootstrap 5.3 (CSS only).
 

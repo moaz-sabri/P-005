@@ -1,4 +1,4 @@
-import { h } from "../dom.js";
+import { h } from "../../foundation/ui/dom.js";
 import { t } from "../../i18n.js";
 import { NOTE_KINDS } from "../../domain/schema.js";
 import { card, list, segmented, actions, action } from "../components.js";

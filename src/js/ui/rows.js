@@ -1,5 +1,5 @@
 // Rows shared by the Today page and each section.
-import { h } from "./dom.js";
+import { h } from "../foundation/ui/dom.js";
 import { t } from "../i18n.js";
 import { today } from "../domain/dates.js";
 import { elapsedMs, clock } from "../domain/sessions.js";

@@ -1,5 +1,7 @@
-# الأمان — Security
+<!-- Managed by Foundation — identical in every project. -->
+# الأمان — Notes
 
-أبلغ عن الثغرات عبر "Report a vulnerability" في تبويب Security على GitHub، لا عبر issue عام.
-
-البيانات محلية في المتصفح و**غير مشفرة**: من يصل إلى جهازك وملفك في المتصفح يستطيع قراءتها. يطبق التطبيق سياسة CSP تمنع أي اتصال خارجي.
+- أبلغ عن أي ثغرة برسالة خاصة لصاحب المستودع، لا بـ issue عامة.
+- لا أسرار في Git: القيم الحساسة في `.env` فقط (`.env.example` بلا قيم حقيقية).
+- ترويسات الأمان و CSP: `docker/nginx/default.conf` (و`app/Config/app.php` في full-stack).
+- نص المستخدم يُدرج كنص دائماً (`h()` من `src/js/foundation/ui/dom.js`)، لا `innerHTML`.

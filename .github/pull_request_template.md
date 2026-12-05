@@ -1,6 +1,7 @@
-## ماذا يغيّر هذا الطلب؟ — What changes?
+<!-- Managed by Foundation -->
+## ماذا ولماذا
 
-## التحقق — Checks
-- [ ] `npm test` و`npm run build`
-- [ ] جرّبت في المتصفح (عربي وإنجليزي، فاتح وداكن، مقاس جوال)
-- [ ] حدّثت `CHANGELOG.md` عند تغيّر السلوك
+## التحقق
+- [ ] `npm run check && npm test && npm run build`
+- [ ] جُرّب بالعربية والإنجليزية، فاتح وداكن، جوال وكمبيوتر
+- [ ] `CHANGELOG.md` محدّث

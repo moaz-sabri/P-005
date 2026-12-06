@@ -1,6 +1,7 @@
 # Changelog
 
 ## [Unreleased]
+- Foundation Standard 2.2.0: `npm run package` يبني زيب النشر.
 ### Changed
 - Foundation Standard v2: `src/js/data/` → `src/js/repositories/`, icons → `public/icons/`, translations → `src/i18n/{ar,en}.json`.
 - Shared Foundation modules for i18n, theme and the service worker (`src/js/foundation/`); managed build, serve and check scripts.

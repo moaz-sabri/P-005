@@ -1,6 +1,13 @@
 # Changelog
 
 ## [Unreleased]
+### Added
+- حساب اختياري عبر TAM للمزامنة بين الأجهزة: التطبيق يعمل كاملاً بلا حساب كما كان.
+  - الخادم (Foundation full-stack): `AuthService` (دخول TAM، تجديد بقفل `claimRenewal`)، `SyncService` (آخر تعديل يفوز، حدود الخطة في `PlanLimits`)، جدولا `users` و`records`.
+  - العميل: `outbox` يسجّل كل تغيير في المعاملة نفسها؛ أول دخول يضيف البيانات المحلية للحساب دون أن يطغى على ما فيه؛ قسم «الحساب والمزامنة» في الإعدادات.
+- IndexedDB الإصدار 2: مخزنا `outbox` و`sync`.
+### Changed
+- `frontend` → `full-stack` (Foundation 2.3.0): البناء في `public/`، وقشرة الصفحة `templates/pages/index.twig` بدل `src/index.html`.
 - Foundation Standard 2.2.0: `npm run package` يبني زيب النشر.
 ### Changed
 - Foundation Standard v2: `src/js/data/` → `src/js/repositories/`, icons → `public/icons/`, translations → `src/i18n/{ar,en}.json`.

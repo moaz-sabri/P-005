@@ -1,19 +1,22 @@
 {
-  "standard": "2.2.0",
+  "standard": "2.3.0",
   "id": "005",
   "name": "notes",
   "title": "Notes",
-  "type": "frontend",
-  "tagline": "جلسات ومهام وملاحظات وعادات على جهازك. بلا حساب، بلا خادم، بلا تتبع.",
-  "description": "تطبيق محلي (PWA) لتنظيم الوقت: جلسات تركيز، مهام، ملاحظات، وعادات يومية. كل البيانات في المتصفح (IndexedDB).",
+  "type": "full-stack",
+  "tagline": "جلسات ومهام وملاحظات وعادات على جهازك، بلا حساب. ومع حساب TAM اختياري تتزامن بين أجهزتك.",
+  "description": "تطبيق Local-First (PWA) لتنظيم الوقت: جلسات تركيز، مهام، ملاحظات، وعادات يومية. يعمل كاملاً في المتصفح (IndexedDB) بلا حساب؛ ومن يسجّل الدخول عبر TAM تتزامن بياناته بين أجهزته.",
   "features": [
     "جلسات حرة أو مجدولة أو من قوالب",
     "مهام ومهام فرعية وبداية «دقيقتين»",
     "ملاحظات (فكرة، مرجع، لاحقاً)",
     "عادات وسلسلة التزام، وتقارير",
-    "نسخ احتياطي JSON وتصدير CSV، ونسخ تلقائي لملف"
+    "نسخ احتياطي JSON وتصدير CSV، ونسخ تلقائي لملف",
+    "دخول اختياري عبر TAM ومزامنة بين الأجهزة (آخر تعديل يفوز)"
   ],
-  "addons": [],
+  "addons": [
+    "Backend: PHP + Twig + Eloquent + MySQL (الدخول عبر TAM والمزامنة فقط)"
+  ],
   "languages": [
     "ar",
     "en"
@@ -23,15 +26,25 @@
   },
   "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
   "build": {
-    "root": "dist",
+    "root": "public",
     "js": {
       "src/js/main.js": "app.js"
     },
     "css": {
       "src/sass/app.scss": "app.css"
     },
-    "html": [
-      "src/index.html"
+    "pages": [
+      "/"
+    ],
+    "swBypass": [
+      "/api/",
+      "/auth/"
     ]
-  }
+  },
+  "docker": {
+    "redis": false
+  },
+  "gitignore": [
+    "/private/"
+  ]
 }

@@ -2,7 +2,8 @@
 
 ## التالي
 
-- [ ] مزامنة اختيارية بين الأجهزة (تحتاج backend)
+- [x] مزامنة اختيارية بين الأجهزة عبر حساب TAM
+- [ ] المشاركة والتفاعل (لاحقاً)
 - [ ] تذكيرات بإشعارات النظام
 
 ## تفاصيل
@@ -11,8 +12,8 @@
 
 ### للمستخدمين
 1. إدخال أبسط
-2. لاحقاً: مزامنة اختيارية بين الأجهزة
+2. ✓ مزامنة اختيارية بين الأجهزة (دخول عبر TAM)
 
 ### For developers
 - Browser tests in CI.
-- Optional later phase: PHP / Slim / MySQL / Redis sync server (Controller → Service → Repository). The app must keep working without it.
+- Sync server done (Foundation full-stack, Controller → Service → Repository). The app keeps working without it.

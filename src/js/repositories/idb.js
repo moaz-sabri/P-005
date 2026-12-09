@@ -6,10 +6,16 @@ const done = req => new Promise((resolve, reject) => {
     req.onerror = () => reject(req.error);
 });
 
+// Schema changes: add a step; never edit a shipped step.
+const STEPS = [
+    db => [...STORES, "settings"].forEach(s => db.createObjectStore(s, { keyPath: "id" })),
+    // 2: optional account sync — pending changes ("outbox") and the sync state ("sync").
+    db => ["outbox", "sync"].forEach(s => db.createObjectStore(s, { keyPath: "id" }))
+];
+
 export async function openIdb(name = "p005") {
-    const req = indexedDB.open(name, 1);
-    // Schema changes: bump the version and add a step; never edit a shipped step.
-    req.onupgradeneeded = () => [...STORES, "settings"].forEach(s => req.result.createObjectStore(s, { keyPath: "id" }));
+    const req = indexedDB.open(name, STEPS.length);
+    req.onupgradeneeded = e => STEPS.slice(e.oldVersion).forEach(step => step(req.result));
     const db = await done(req);
     db.onversionchange = () => db.close();
     return {

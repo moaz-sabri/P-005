@@ -9,21 +9,29 @@
 | domain | `src/js/domain/{schema,sessions,habits,reports,dates}.js` | المخطط والتحقق (`clean()`) والحسابات النقية |
 | services | `src/js/services/{app,backup,autobackup,export,demo}.js` | حالات الاستخدام: جلسة نشطة واحدة، النسخ والتصدير |
 | repositories | `src/js/repositories/{idb,memory}.js` | IndexedDB: `all(store)` و`commit(ops)` ذرّي (memory للاختبارات) |
+| services (مزامنة) | `src/js/services/{sync,account}.js` | `tracked()` يسجّل التغييرات في `outbox`؛ `createSync()` يرفع ويسحب؛ `account` = API الخادم والدخول |
+| الخادم | `app/` | Controller → Service → Repository: `AuthController`/`AuthService` (TAM)، `SyncController`/`SyncService`، `UserRepository`/`RecordRepository` |
 | ui | `src/js/ui/*.js`، `ui/pages/*.js` | الصفحات والنماذج والصفوف؛ الدليل `ui/help-topics.js` |
 
 ## البيانات
 
-IndexedDB باسم `p005`: مخازن السجلات من `STORES` في `domain/schema.js` + `settings` (اللغة والمظهر). الوقت المنقضي والسلاسل والمجاميع محسوبة ولا تُخزَّن. النسخ الاحتياطي JSON بإصدار، والتصدير CSV.
+IndexedDB باسم `p005`: مخازن السجلات من `STORES` في `domain/schema.js` + `settings` (اللغة والمظهر) + `outbox` (تغييرات بانتظار الرفع) و`sync` (الحساب المالك والمؤشر). الوقت المنقضي والسلاسل والمجاميع محسوبة ولا تُخزَّن. النسخ الاحتياطي JSON بإصدار، والتصدير CSV.
+
+## المزامنة (اختيارية)
+
+- الدخول: `/auth/login` → TAM → `/auth/callback` → جلسة محلية (`p005_auth`، يوم) + CSRF (`p005_csrf`). التجديد مع TAM كل 900 ثانية بقفل `claimRenewal`.
+- `GET /api/auth/me` (عام): `{enabled, user, limits}`. بلا خادم أو بلا إعدادات TAM يختفي قسم الحساب ويبقى التطبيق محلياً.
+- `POST /api/sync` `{since, changes:[{store,id,data|null,at}]}` ← `{changes, conflicts, rejected, cursor, more}`. جدول `records` (سجل لكل `user_id/store/rid`، و`seq` مؤشر لكل حساب).
 
 ## الإضافات
 
-لا إضافات: المشروع يستعمل Foundation فقط.
+Backend: PHP + Twig + Eloquent + MySQL (Foundation full-stack) للدخول والمزامنة فقط.
 
 ## تفاصيل
 
 ### Architecture
 
-Static app: Vanilla JS (ES modules), IndexedDB, Sass + Bootstrap 5.3 (CSS only).
+Local-first app: Vanilla JS (ES modules), IndexedDB, Sass + Bootstrap 5.3 (CSS only). Optional PHP server (Foundation full-stack) for TAM sign-in and sync; the app never waits for it.
 
 ```
 src/
@@ -44,4 +52,4 @@ public/icons/      app icons
 - `commit(ops)` is one transaction: linked changes are atomic.
 - Elapsed time, streaks and report totals are derived, never stored.
 - One active session; a check across tabs is not transactional.
-- Build: `scripts/build.mjs` (Foundation, esbuild + sass + rtlcss) → `dist/`, configured in `foundation.json`.
+- Build: `scripts/build.mjs` (Foundation, esbuild + sass + rtlcss) → `public/`, configured in `foundation.json`. The page shell is `templates/pages/index.twig`.

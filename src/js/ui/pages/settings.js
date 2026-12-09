@@ -9,6 +9,7 @@ import { exportCSV } from "../../services/export.js";
 import { demoOps } from "../../services/demo.js";
 import { supported } from "../../services/autobackup.js";
 import { canInstall, isInstalled, install } from "../install.js";
+import { accountCard } from "../account.js";
 
 function download(name, content, type) {
     const url = URL.createObjectURL(new Blob([content], { type }));
@@ -19,6 +20,8 @@ function download(name, content, type) {
 export function settings(ctx) {
     const { data, service, db } = ctx;
     const s = data.settings;
+    // Signed in, a restore or wipe reaches the account and the other devices too.
+    const synced = Boolean(ctx.account.user);
     const select = (key, values, label) => h("label.form-label.d-block.mb-3", {}, t(label),
         h("select.form-select.mt-1", { value: s[key], onchange: e => ctx.run(() => service.saveSettings({ [key]: e.target.value })) },
             values.map(([v, text]) => h("option", { value: v }, text))));
@@ -26,7 +29,7 @@ export function settings(ctx) {
         type: "file", accept: "application/json,.json",
         onchange: async e => {
             const [chosen] = e.target.files;
-            if (chosen && confirm(t("confirmRestore"))) {
+            if (chosen && confirm(t(synced ? "confirmRestoreSynced" : "confirmRestore"))) {
                 await ctx.run(async () => { await importJSON(db, await chosen.text()); toast(t("restored")); });
             }
             e.target.value = "";
@@ -40,6 +43,7 @@ export function settings(ctx) {
         card(t("general"),
             select("lang", [["ar", "العربية"], ["en", "English"]], "language"),
             select("theme", ["auto", "light", "dark"].map(v => [v, t(v)]), "theme")),
+        accountCard(ctx),
         !isInstalled() && card(t("install"),
             canInstall()
                 ? h("button.btn.btn-sm.btn-primary", { type: "button", onclick: async () => { await install(); ctx.render(); } }, t("install"))
@@ -64,7 +68,7 @@ export function settings(ctx) {
                     await db.commit(demoOps({ lang: s.lang }));
                     toast(t("saved"));
                 }) },
-                { label: t("wipe"), icon: "✕", onclick: () => confirm(t("confirmWipe")) && ctx.run(async () => {
+                { label: t("wipe"), icon: "✕", onclick: () => confirm(t(synced ? "confirmWipeSynced" : "confirmWipe")) && ctx.run(async () => {
                     // Disconnect first so the backup file keeps the last data.
                     await auto.stop();
                     await db.commit([...STORES, "settings"].map(store => ({ store, clear: true })));

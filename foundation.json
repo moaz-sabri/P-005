@@ -1,5 +1,5 @@
 {
-  "standard": "2.3.0",
+  "standard": "2.4.0",
   "id": "005",
   "name": "notes",
   "title": "Notes",
@@ -46,5 +46,8 @@
   },
   "gitignore": [
     "/private/"
+  ],
+  "modules": [
+    "tam-sync"
   ]
 }

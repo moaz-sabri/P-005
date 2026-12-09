@@ -1,5 +1,6 @@
 // Composition root: wires storage → service → pages.
 import { openIdb } from "./repositories/idb.js";
+import { STORES, clean } from "./domain/schema.js";
 import { createService, ActiveSessionError } from "./services/app.js";
 import { setLang, getLang, dir, t } from "./i18n.js";
 import { h } from "./foundation/ui/dom.js";
@@ -20,8 +21,8 @@ import { tip } from "./ui/tip.js";
 import { icon } from "./ui/icons.js";
 import { createTheme } from "./foundation/theme.js";
 import { registerPwa } from "./foundation/pwa.js";
-import { tracked, createSync } from "./services/sync.js";
-import * as account from "./services/account.js";
+import { tracked, createSync } from "./foundation/sync.js";
+import * as account from "./foundation/account.js";
 
 // Settings and the guide sit in the header, not in the tabs.
 const PAGES = { today, tasks, sessions, notes, habits, reports, settings, help };
@@ -37,8 +38,8 @@ const AUTH_ERRORS = ["state", "failed", "unavailable", "expired", "denied"];
 
 async function boot() {
     const store = await openIdb();
-    const local = tracked(store);
-    const sync = createSync({ store, api: account.api });
+    const local = tracked(store, { stores: STORES });
+    const sync = createSync({ store, api: account.api, stores: STORES, clean });
     let autoBackup = null;
     let syncTimer = 0;
     // Every committed change is mirrored to the backup file, if one was chosen, and synced when signed in.

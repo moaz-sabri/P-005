@@ -2,7 +2,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { openMemory } from "../src/js/repositories/memory.js";
-import { tracked, createSync, CLAIM_AT } from "../src/js/services/sync.js";
+import { tracked, createSync, CLAIM_AT } from "../src/js/foundation/sync.js";
+import { STORES, clean } from "../src/js/domain/schema.js";
 
 function server({ limit = Infinity } = {}) {
     const rows = new Map();
@@ -27,8 +28,8 @@ function server({ limit = Infinity } = {}) {
 
 function device(api, time = { now: 1000 }) {
     const store = openMemory();
-    const db = tracked(store, () => time.now);
-    return { store, db, sync: createSync({ store, api }), time };
+    const db = tracked(store, { stores: STORES, now: () => time.now });
+    return { store, db, sync: createSync({ store, api, stores: STORES, clean }), time };
 }
 
 const note = (id, title) => ({ id, title, kind: "idea", body: "", date: "", pinned: false, createdAt: 1 });

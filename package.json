@@ -3,10 +3,10 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Local-first sessions, tasks, notes and habits. Optional TAM account to sync devices.",
+  "description": "Local-first sessions, tasks, notes and habits. Optional MS account to sync devices.",
   "license": "AGPL-3.0-or-later",
   "author": {
-    "name": "TAM — Sabri",
+    "name": "MS — Sabri",
     "url": "https://moazsabri.org"
   },
   "repository": {

@@ -45,7 +45,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md).
 2. Give it a default where records are created (`ui/forms.js`, `services/demo.js`).
 3. `clean()` rejects invalid values, so old records and backups must still pass: either accept a missing value in the validator, or migrate in `repositories/idb.js` and bump the backup `version`.
 
-**Add a record type**: add a schema (a new IndexedDB store needs a version bump and an upgrade step in `repositories/idb.js`), a use case in `services/`, a form, a row and a page. Backup picks up the store automatically. Sync too, once the store is added to `app/Config/sync.php` on the server (the sync code itself is the Foundation `tam-sync` module).
+**Add a record type**: add a schema (a new IndexedDB store needs a version bump and an upgrade step in `repositories/idb.js`), a use case in `services/`, a form, a row and a page. Backup picks up the store automatically. Sync too, once the store is added to `app/Config/sync.php` on the server (the sync code itself is the Foundation `ms-sync` module).
 
 **Add a page**: create `ui/pages/<name>.js` returning DOM nodes (return `actions(...)` first for title-line buttons), register it in `PAGES`/`TABS`/`TIPS` in `main.js`, add an icon in `ui/icons.js` and strings.
 

@@ -10,7 +10,7 @@
 | services | `src/js/services/{app,backup,autobackup,export,demo}.js` | حالات الاستخدام: جلسة نشطة واحدة، النسخ والتصدير |
 | repositories | `src/js/repositories/{idb,memory}.js` | IndexedDB: `all(store)` و`commit(ops)` ذرّي (memory للاختبارات) |
 | services (مزامنة) | `src/js/services/{sync,account}.js` | `tracked()` يسجّل التغييرات في `outbox`؛ `createSync()` يرفع ويسحب؛ `account` = API الخادم والدخول |
-| الخادم | `app/` | Controller → Service → Repository: `AuthController`/`AuthService` (TAM)، `SyncController`/`SyncService`، `UserRepository`/`RecordRepository` |
+| الخادم | `app/` | Controller → Service → Repository: `AuthController`/`AuthService` (MS)، `SyncController`/`SyncService`، `UserRepository`/`RecordRepository` |
 | ui | `src/js/ui/*.js`، `ui/pages/*.js` | الصفحات والنماذج والصفوف؛ الدليل `ui/help-topics.js` |
 
 ## البيانات
@@ -19,8 +19,8 @@ IndexedDB باسم `p005`: مخازن السجلات من `STORES` في `domain/
 
 ## المزامنة (اختيارية)
 
-- الدخول: `/auth/login` → TAM → `/auth/callback` → جلسة محلية (`p005_auth`، يوم) + CSRF (`p005_csrf`). التجديد مع TAM كل 900 ثانية بقفل `claimRenewal`.
-- `GET /api/auth/me` (عام): `{enabled, user, limits}`. بلا خادم أو بلا إعدادات TAM يختفي قسم الحساب ويبقى التطبيق محلياً.
+- الدخول: `/auth/login` → MS → `/auth/callback` → جلسة محلية (`p005_auth`، يوم) + CSRF (`p005_csrf`). التجديد مع MS كل 900 ثانية بقفل `claimRenewal`.
+- `GET /api/auth/me` (عام): `{enabled, user, limits}`. بلا خادم أو بلا إعدادات MS يختفي قسم الحساب ويبقى التطبيق محلياً.
 - `POST /api/sync` `{since, changes:[{store,id,data|null,at}]}` ← `{changes, conflicts, rejected, cursor, more}`. جدول `records` (سجل لكل `user_id/store/rid`، و`seq` مؤشر لكل حساب).
 
 ## الإضافات
@@ -31,7 +31,7 @@ Backend: PHP + Twig + Eloquent + MySQL (Foundation full-stack) للدخول وا
 
 ### Architecture
 
-Local-first app: Vanilla JS (ES modules), IndexedDB, Sass + Bootstrap 5.3 (CSS only). Optional PHP server (Foundation full-stack) for TAM sign-in and sync; the app never waits for it.
+Local-first app: Vanilla JS (ES modules), IndexedDB, Sass + Bootstrap 5.3 (CSS only). Optional PHP server (Foundation full-stack) for MS sign-in and sync; the app never waits for it.
 
 ```
 src/
